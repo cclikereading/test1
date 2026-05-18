@@ -35,147 +35,756 @@
             --transition: 0.18s cubic-bezier(0.4,0,0.2,1);
             --safe-bottom: env(safe-area-inset-bottom, 12px);
         }
+
         * { margin:0; padding:0; box-sizing:border-box; }
-        html { font-size: 16px; -webkit-tap-highlight-color: transparent; -webkit-text-size-adjust: 100%; }
+
+        html {
+            font-size: 16px;
+            -webkit-tap-highlight-color: transparent;
+            -webkit-text-size-adjust: 100%;
+        }
+
         body {
             font-family: -apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC','Microsoft YaHei','Noto Sans SC',sans-serif;
-            background: var(--bg); color: var(--text); min-height: 100vh; min-height: 100dvh;
-            line-height: 1.5; -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale;
+            background: var(--bg);
+            color: var(--text);
+            min-height: 100vh;
+            min-height: 100dvh;
+            line-height: 1.5;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
             padding-bottom: var(--safe-bottom);
         }
 
         .top-nav {
-            background: var(--card-bg); border-bottom: 1px solid var(--border);
-            padding: 10px 16px; display: flex; align-items: center; gap: 10px; flex-wrap: nowrap;
-            box-shadow: var(--shadow-sm); position: sticky; top: 0; z-index: 100;
-            backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); background: rgba(255,255,255,0.92);
+            background: var(--card-bg);
+            border-bottom: 1px solid var(--border);
+            padding: 10px 16px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            flex-wrap: nowrap;
+            box-shadow: var(--shadow-sm);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            background: rgba(255,255,255,0.92);
         }
+
         .top-nav .logo {
-            font-weight: 800; font-size: 1.1em; color: var(--primary); letter-spacing: -0.3px;
-            white-space: nowrap; display: flex; align-items: center; gap: 7px;
+            font-weight: 800;
+            font-size: 1.1em;
+            color: var(--primary);
+            letter-spacing: -0.3px;
+            white-space: nowrap;
+            display: flex;
+            align-items: center;
+            gap: 7px;
         }
+
         .top-nav .logo .icon {
-            width: 34px; height: 34px; border-radius: 9px; background: var(--primary-light);
-            display: flex; align-items: center; justify-content: center; font-size: 1.2em;
+            width: 34px;
+            height: 34px;
+            border-radius: 9px;
+            background: var(--primary-light);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2em;
         }
+
         .spacer { flex:1; min-width:8px; }
-        #navContext { font-size:0.85em; color:var(--text-secondary); font-weight:500; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; max-width:180px; }
+
+        #navContext {
+            font-size:0.85em;
+            color:var(--text-secondary);
+            font-weight:500;
+            white-space:nowrap;
+            overflow:hidden;
+            text-overflow:ellipsis;
+            max-width:180px;
+        }
 
         .btn {
-            padding:7px 14px; border-radius:var(--radius-xs); border:1.5px solid var(--border);
-            background:var(--card-bg); cursor:pointer; font-size:0.84em; font-weight:600;
-            transition:all var(--transition); white-space:nowrap; display:inline-flex; align-items:center;
-            gap:5px; color:#444; letter-spacing:-0.1px; user-select:none; overflow:hidden;
+            padding:7px 14px;
+            border-radius:var(--radius-xs);
+            border:1.5px solid var(--border);
+            background:var(--card-bg);
+            cursor:pointer;
+            font-size:0.84em;
+            font-weight:600;
+            transition:all var(--transition);
+            white-space:nowrap;
+            display:inline-flex;
+            align-items:center;
+            gap:5px;
+            color:#444;
+            letter-spacing:-0.1px;
+            user-select:none;
+            overflow:hidden;
         }
+
         .btn:active { transform:scale(0.96); transition:0.08s; }
         .btn:hover { background:#f8fafc; border-color:#cbd5e1; }
-        .btn-primary { background:var(--primary); color:#fff; border-color:var(--primary); font-weight:700; box-shadow:0 1px 3px rgba(79,95,247,0.25); }
-        .btn-primary:hover { background:var(--primary-dark); border-color:var(--primary-dark); }
-        .btn-danger { color:#dc2626; border-color:#fecaca; background:#fef2f2; font-weight:600; }
-        .btn-pass { background:var(--passed-bg); color:var(--passed); border-color:#a7f3d0; font-weight:700; }
-        .btn-fail { background:var(--failed-bg); color:var(--failed); border-color:#fecaca; font-weight:700; }
-        .btn-sm { padding:5px 10px; font-size:0.8em; }
-        .batch-input-wrap {
-            display:flex; align-items:center; gap:2px; background:#f8fafc; border-radius:var(--radius-xs);
-            padding:2px 2px 2px 10px; border:1.5px solid var(--border); transition:all var(--transition);
-        }
-        .batch-input-wrap:focus-within { border-color:var(--primary); box-shadow:0 0 0 3px var(--primary-light); }
-        .batch-input {
-            border:none; background:transparent; padding:6px 0; font-size:0.82em; width:120px;
-            outline:none; font-family:var(--font-mono); color:var(--text);
+
+        .btn-primary {
+            background:var(--primary);
+            color:#fff;
+            border-color:var(--primary);
+            font-weight:700;
+            box-shadow:0 1px 3px rgba(79,95,247,0.25);
         }
 
-        .main-layout { display:flex; gap:14px; padding:14px 16px 20px; max-width:1200px; margin:0 auto; min-height:calc(100vh - 100px); }
+        .btn-primary:hover {
+            background:var(--primary-dark);
+            border-color:var(--primary-dark);
+        }
+
+        .btn-danger {
+            color:#dc2626;
+            border-color:#fecaca;
+            background:#fef2f2;
+            font-weight:600;
+        }
+
+        .btn-pass {
+            background:var(--passed-bg);
+            color:var(--passed);
+            border-color:#a7f3d0;
+            font-weight:700;
+        }
+
+        .btn-fail {
+            background:var(--failed-bg);
+            color:var(--failed);
+            border-color:#fecaca;
+            font-weight:700;
+        }
+
+        .btn-sm {
+            padding:5px 10px;
+            font-size:0.8em;
+        }
+
+        .batch-input-wrap {
+            display:flex;
+            align-items:center;
+            gap:2px;
+            background:#f8fafc;
+            border-radius:var(--radius-xs);
+            padding:2px 2px 2px 10px;
+            border:1.5px solid var(--border);
+            transition:all var(--transition);
+        }
+
+        .batch-input-wrap:focus-within {
+            border-color:var(--primary);
+            box-shadow:0 0 0 3px var(--primary-light);
+        }
+
+        .batch-input {
+            border:none;
+            background:transparent;
+            padding:6px 0;
+            font-size:0.82em;
+            width:120px;
+            outline:none;
+            font-family:var(--font-mono);
+            color:var(--text);
+        }
+
+        .main-layout {
+            display:flex;
+            gap:14px;
+            padding:14px 16px 20px;
+            max-width:1200px;
+            margin:0 auto;
+            min-height:calc(100vh - 100px);
+        }
 
         .sidebar {
-            width:240px; flex-shrink:0; background:var(--card-bg); border-radius:var(--radius);
-            box-shadow:var(--shadow); padding:14px; display:flex; flex-direction:column; gap:5px;
-            max-height:calc(100vh - 150px); overflow-y:auto; position:sticky; top:72px; border:1px solid var(--border-light);
+            width:240px;
+            flex-shrink:0;
+            background:var(--card-bg);
+            border-radius:var(--radius);
+            box-shadow:var(--shadow);
+            padding:14px;
+            display:flex;
+            flex-direction:column;
+            gap:5px;
+            max-height:calc(100vh - 150px);
+            overflow-y:auto;
+            position:sticky;
+            top:72px;
+            border:1px solid var(--border-light);
         }
-        .sidebar h3 { font-size:0.75em; color:var(--text-muted); margin-bottom:4px; text-transform:uppercase; letter-spacing:0.6px; padding:0 10px; font-weight:700; }
+
+        .sidebar h3 {
+            font-size:0.75em;
+            color:var(--text-muted);
+            margin-bottom:4px;
+            text-transform:uppercase;
+            letter-spacing:0.6px;
+            padding:0 10px;
+            font-weight:700;
+        }
+
         .sidebar .item {
-            padding:10px 13px; border-radius:var(--radius-sm); cursor:pointer; font-weight:600; font-size:0.88em;
-            border:2px solid transparent; display:flex; align-items:center; justify-content:space-between; gap:8px;
-            transition:all var(--transition); color:var(--text);
+            padding:10px 13px;
+            border-radius:var(--radius-sm);
+            cursor:pointer;
+            font-weight:600;
+            font-size:0.88em;
+            border:2px solid transparent;
+            display:flex;
+            align-items:center;
+            justify-content:space-between;
+            gap:8px;
+            transition:all var(--transition);
+            color:var(--text);
         }
+
         .sidebar .item:hover { background:#f8fafc; }
-        .sidebar .item.active { background:var(--primary-light); border-color:var(--primary); color:var(--primary); font-weight:700; box-shadow:0 1px 4px rgba(79,95,247,0.12); }
-        .sidebar .item .badge { font-size:0.72em; background:#e8ecf4; padding:2px 8px; border-radius:12px; font-weight:600; color:var(--text-secondary); }
-        .sidebar .back-btn { padding:8px 12px; cursor:pointer; color:var(--primary); font-weight:600; font-size:0.85em; border-radius:var(--radius-xs); transition:all var(--transition); display:flex; align-items:center; gap:5px; margin-bottom:4px; }
-        .sidebar .add-btn { margin-top:6px; width:100%; justify-content:center; border-style:dashed; color:var(--primary); border-color:#c7d2fe; background:#fafbff; padding:9px; }
+
+        .sidebar .item.active {
+            background:var(--primary-light);
+            border-color:var(--primary);
+            color:var(--primary);
+            font-weight:700;
+            box-shadow:0 1px 4px rgba(79,95,247,0.12);
+        }
+
+        .sidebar .item .badge {
+            font-size:0.72em;
+            background:#e8ecf4;
+            padding:2px 8px;
+            border-radius:12px;
+            font-weight:600;
+            color:var(--text-secondary);
+        }
+
+        .sidebar .back-btn {
+            padding:8px 12px;
+            cursor:pointer;
+            color:var(--primary);
+            font-weight:600;
+            font-size:0.85em;
+            border-radius:var(--radius-xs);
+            transition:all var(--transition);
+            display:flex;
+            align-items:center;
+            gap:5px;
+            margin-bottom:4px;
+        }
+
+        .sidebar .add-btn {
+            margin-top:6px;
+            width:100%;
+            justify-content:center;
+            border-style:dashed;
+            color:var(--primary);
+            border-color:#c7d2fe;
+            background:#fafbff;
+            padding:9px;
+        }
 
         .content-area {
-            flex:1; min-width:0; background:var(--card-bg); border-radius:var(--radius); box-shadow:var(--shadow);
-            padding:18px; overflow-y:auto; border:1px solid var(--border-light); display:flex; flex-direction:column;
+            flex:1;
+            min-width:0;
+            background:var(--card-bg);
+            border-radius:var(--radius);
+            box-shadow:var(--shadow);
+            padding:18px;
+            overflow-y:auto;
+            border:1px solid var(--border-light);
+            display:flex;
+            flex-direction:column;
         }
-        .empty-state { display:flex; flex-direction:column; align-items:center; justify-content:center; color:#cbd5e1; gap:10px; height:100%; font-size:1em; font-weight:500; }
-        .stats-bar {
-            display:flex; gap:10px; flex-wrap:wrap; margin-bottom:12px; padding:10px 14px;
-            background:#f8fafc; border-radius:var(--radius-sm); font-size:0.82em; font-weight:600; color:var(--text-secondary); align-items:center;
-        }
-        .stats-bar .stat { display:flex; align-items:center; gap:5px; padding:4px 10px; border-radius:20px; background:#fff; border:1px solid var(--border-light); }
-        .table-toolbar { display:flex; flex-wrap:wrap; gap:6px; align-items:center; margin-bottom:10px; padding-bottom:10px; border-bottom:1px solid var(--border-light); }
-        .table-toolbar .col-selector {
-            padding:6px 10px; border-radius:var(--radius-xs); border:1.5px solid var(--border);
-            font-size:0.82em; font-weight:600; background:#fff; cursor:pointer; outline:none;
-        }
-        .table-scroll { overflow-x:auto; overflow-y:auto; flex:1; border-radius:var(--radius-sm); border:1px solid var(--border); max-height:60vh; -webkit-overflow-scrolling:touch; }
-        table { border-collapse:collapse; width:100%; font-size:0.85em; min-width:500px; }
-        thead th {
-            background:#f8fafc; padding:9px 7px; text-align:center; font-weight:700; font-size:0.75em;
-            border-bottom:2px solid #e2e8f0; position:sticky; top:0; z-index:10; white-space:nowrap; color:var(--text-secondary);
-        }
-        tbody td { padding:6px 6px; text-align:center; border-bottom:1px solid #f1f5f9; cursor:pointer; font-weight:600; font-size:0.88em; }
-        .st-passed { background:var(--passed-bg); color:var(--passed); font-weight:700; }
-        .st-failed { background:var(--failed-bg); color:var(--failed); font-weight:700; }
-        .st-untested { background:#fafbfc; color:#c0c8d4; font-weight:500; }
-        td.readonly { opacity:0.55; cursor:not-allowed; }
-        .student-id {
-            font-family:var(--font-mono); background:#fafbfc; position:sticky; left:0; z-index:6;
-            border-right:2px solid #e8ecf2; white-space:nowrap; font-size:0.85em; padding:6px 8px;
-            display:flex; align-items:center; gap:8px;
-        }
-        .student-id .sid-text { font-weight:700; }
-        .student-id .sname {
-            font-weight:500; color:var(--text-secondary); border-left:1px solid #dde2e8;
-            padding-left:8px; font-family:inherit; font-size:0.85em;
-        }
-        .card-list .card-item { display:flex; justify-content:space-between; align-items:center; padding:13px 16px; border-bottom:1px solid var(--border-light); cursor:pointer; border-radius:var(--radius-sm); gap:8px; }
-        .progress-mini { height:5px; border-radius:10px; background:#e8ecf4; margin-top:5px; overflow:hidden; }
-        .progress-mini .fill { height:100%; border-radius:10px; background:var(--passed); transition:width 0.4s; }
 
-        .modal-overlay { position:fixed; inset:0; background:rgba(15,23,42,0.45); z-index:200; display:flex; align-items:center; justify-content:center; padding:16px; }
-        .modal { background:#fff; border-radius:var(--radius-xl); box-shadow:var(--shadow-lg); padding:22px; max-width:620px; width:100%; max-height:82vh; overflow-y:auto; position:relative; }
-        .modal .close-btn { position:absolute; top:14px; right:16px; width:34px; height:34px; border-radius:50%; border:none; background:#f1f5f9; cursor:pointer; font-size:1em; color:#64748b; display:flex; align-items:center; justify-content:center; }
-        .modal input[type="text"],.modal textarea,.modal select { width:100%; padding:10px 14px; border-radius:var(--radius-sm); border:1.5px solid var(--border); font-size:0.9em; margin-bottom:10px; outline:none; background:#fafbfc; }
-        .matrix-table { border-collapse:collapse; width:100%; font-size:0.8em; }
-        .matrix-table th,.matrix-table td { padding:7px 8px; text-align:center; border:1px solid #e8ecf2; cursor:pointer; font-weight:600; }
-        .matrix-table .mat-passed { background:#d1fae5; color:#065f46; }
-        .matrix-table .mat-failed { background:#fecaca; color:#991b1b; }
-        .matrix-table .mat-untested { background:#f8fafc; color:#c0c8d4; }
-        .toast { position:fixed; bottom:36px; left:50%; transform:translateX(-50%); background:#1e293b; color:#fff; padding:10px 22px; border-radius:24px; font-size:0.85em; z-index:999; font-weight:600; }
-        .resize-handle {
-            position: absolute; right: 0; top: 0; bottom: 0; width: 6px; cursor: col-resize; background: transparent; z-index: 20;
+        .empty-state {
+            display:flex;
+            flex-direction:column;
+            align-items:center;
+            justify-content:center;
+            color:#cbd5e1;
+            gap:10px;
+            height:100%;
+            min-height:220px;
+            font-size:1em;
+            font-weight:500;
         }
-        .resize-handle:hover { background: rgba(79, 95, 247, 0.15); }
+
+        .stats-bar {
+            display:flex;
+            gap:10px;
+            flex-wrap:wrap;
+            margin-bottom:12px;
+            padding:10px 14px;
+            background:#f8fafc;
+            border-radius:var(--radius-sm);
+            font-size:0.82em;
+            font-weight:600;
+            color:var(--text-secondary);
+            align-items:center;
+        }
+
+        .stats-bar .stat {
+            display:flex;
+            align-items:center;
+            gap:5px;
+            padding:4px 10px;
+            border-radius:20px;
+            background:#fff;
+            border:1px solid var(--border-light);
+        }
+
+        .table-toolbar {
+            display:flex;
+            flex-wrap:wrap;
+            gap:6px;
+            align-items:center;
+            margin-bottom:10px;
+            padding-bottom:10px;
+            border-bottom:1px solid var(--border-light);
+        }
+
+        .table-toolbar .col-selector {
+            padding:6px 10px;
+            border-radius:var(--radius-xs);
+            border:1.5px solid var(--border);
+            font-size:0.82em;
+            font-weight:600;
+            background:#fff;
+            cursor:pointer;
+            outline:none;
+        }
+
+        .table-scroll {
+            overflow-x:auto;
+            overflow-y:auto;
+            flex:1;
+            border-radius:var(--radius-sm);
+            border:1px solid var(--border);
+            max-height:60vh;
+            -webkit-overflow-scrolling:touch;
+        }
+
+        table {
+            border-collapse:collapse;
+            width:100%;
+            font-size:0.85em;
+            min-width:500px;
+        }
+
+        thead th {
+            background:#f8fafc;
+            padding:9px 7px;
+            text-align:center;
+            font-weight:700;
+            font-size:0.75em;
+            border-bottom:2px solid #e2e8f0;
+            position:sticky;
+            top:0;
+            z-index:10;
+            white-space:nowrap;
+            color:var(--text-secondary);
+        }
+
+        tbody td {
+            padding:6px 6px;
+            text-align:center;
+            border-bottom:1px solid #f1f5f9;
+            cursor:pointer;
+            font-weight:600;
+            font-size:0.88em;
+        }
+
+        .st-passed {
+            background:var(--passed-bg);
+            color:var(--passed);
+            font-weight:700;
+        }
+
+        .st-failed {
+            background:var(--failed-bg);
+            color:var(--failed);
+            font-weight:700;
+        }
+
+        .st-untested {
+            background:#fafbfc;
+            color:#c0c8d4;
+            font-weight:500;
+        }
+
+        td.readonly {
+            opacity:0.55;
+            cursor:not-allowed;
+        }
+
+        .student-id {
+            font-family:var(--font-mono);
+            background:#fafbfc;
+            position:sticky;
+            left:0;
+            z-index:6;
+            border-right:2px solid #e8ecf2;
+            white-space:nowrap;
+            font-size:0.85em;
+            padding:6px 8px;
+            display:flex;
+            align-items:center;
+            gap:8px;
+        }
+
+        .student-id .sid-text { font-weight:700; }
+
+        .student-id .sname {
+            font-weight:500;
+            color:var(--text-secondary);
+            border-left:1px solid #dde2e8;
+            padding-left:8px;
+            font-family:inherit;
+            font-size:0.85em;
+        }
+
+        .card-list .card-item {
+            display:flex;
+            justify-content:space-between;
+            align-items:center;
+            padding:13px 16px;
+            border-bottom:1px solid var(--border-light);
+            cursor:pointer;
+            border-radius:var(--radius-sm);
+            gap:8px;
+        }
+
+        .card-list .card-item:hover {
+            background:#f8fafc;
+        }
+
+        .card-list .info {
+            flex:1;
+            min-width:0;
+        }
+
+        .card-list .info strong {
+            display:block;
+        }
+
+        .card-list .meta {
+            display:block;
+            font-size:0.78em;
+            color:var(--text-muted);
+            margin-top:2px;
+        }
+
+        .card-list .actions {
+            display:flex;
+            align-items:center;
+            gap:6px;
+            flex-shrink:0;
+        }
+
+        .progress-mini {
+            height:5px;
+            border-radius:10px;
+            background:#e8ecf4;
+            margin-top:5px;
+            overflow:hidden;
+        }
+
+        .progress-mini .fill {
+            height:100%;
+            border-radius:10px;
+            background:var(--passed);
+            transition:width 0.4s;
+        }
+
+        .modal-overlay {
+            position:fixed;
+            inset:0;
+            background:rgba(15,23,42,0.45);
+            z-index:200;
+            display:flex;
+            align-items:center;
+            justify-content:center;
+            padding:16px;
+        }
+
+        .modal {
+            background:#fff;
+            border-radius:var(--radius-xl);
+            box-shadow:var(--shadow-lg);
+            padding:22px;
+            max-width:620px;
+            width:100%;
+            max-height:82vh;
+            overflow-y:auto;
+            position:relative;
+        }
+
+        .modal .close-btn {
+            position:absolute;
+            top:14px;
+            right:16px;
+            width:34px;
+            height:34px;
+            border-radius:50%;
+            border:none;
+            background:#f1f5f9;
+            cursor:pointer;
+            font-size:1em;
+            color:#64748b;
+            display:flex;
+            align-items:center;
+            justify-content:center;
+        }
+
+        .modal h2 {
+            margin-bottom:12px;
+            padding-right:42px;
+        }
+
+        .modal input[type="text"],
+        .modal textarea,
+        .modal select {
+            width:100%;
+            padding:10px 14px;
+            border-radius:var(--radius-sm);
+            border:1.5px solid var(--border);
+            font-size:0.9em;
+            margin-bottom:10px;
+            outline:none;
+            background:#fafbfc;
+            font-family:inherit;
+        }
+
+        .modal textarea {
+            resize:vertical;
+            min-height:120px;
+        }
+
+        .btn-row {
+            display:flex;
+            flex-wrap:wrap;
+            gap:8px;
+            margin-top:8px;
+        }
+
+        .matrix-table {
+            border-collapse:collapse;
+            width:100%;
+            font-size:0.8em;
+            min-width:480px;
+        }
+
+        .matrix-table th,
+        .matrix-table td {
+            padding:7px 8px;
+            text-align:center;
+            border:1px solid #e8ecf2;
+            cursor:pointer;
+            font-weight:600;
+        }
+
+        .matrix-table th {
+            background:#f8fafc;
+            cursor:default;
+        }
+
+        .matrix-table .mat-passed {
+            background:#d1fae5;
+            color:#065f46;
+        }
+
+        .matrix-table .mat-failed {
+            background:#fecaca;
+            color:#991b1b;
+        }
+
+        .matrix-table .mat-untested {
+            background:#f8fafc;
+            color:#64748b;
+        }
+
+        .toast {
+            position:fixed;
+            bottom:36px;
+            left:50%;
+            transform:translateX(-50%);
+            background:#1e293b;
+            color:#fff;
+            padding:10px 22px;
+            border-radius:24px;
+            font-size:0.85em;
+            z-index:999;
+            font-weight:600;
+            box-shadow:var(--shadow-lg);
+            white-space:nowrap;
+        }
+
+        .resize-handle {
+            position: absolute;
+            right: 0;
+            top: 0;
+            bottom: 0;
+            width: 6px;
+            cursor: col-resize;
+            background: transparent;
+            z-index: 20;
+        }
+
+        .resize-handle:hover {
+            background: rgba(79, 95, 247, 0.15);
+        }
+
+        /* 表头补测增删按钮 */
+        .test-th {
+            position: relative;
+            min-width: 64px;
+        }
+
+        .th-inner {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 5px;
+        }
+
+        .col-action-btn {
+            width: 22px;
+            height: 22px;
+            border-radius: 50%;
+            border: none;
+            cursor: pointer;
+            font-size: 14px;
+            line-height: 1;
+            font-weight: 800;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.15s;
+            flex-shrink:0;
+        }
+
+        .col-action-btn.add {
+            color: #fff;
+            background: var(--primary);
+        }
+
+        .col-action-btn.add:hover {
+            background: var(--primary-dark);
+        }
+
+        .col-action-btn.del {
+            color: #dc2626;
+            background: #fee2e2;
+        }
+
+        .col-action-btn.del:hover {
+            background: #fecaca;
+        }
+
+        .export-bar {
+            display:flex;
+            gap:8px;
+            align-items:center;
+            justify-content:space-between;
+            flex-wrap:wrap;
+            margin-bottom:10px;
+        }
+
+        .schedule-group {
+            margin:8px 0;
+            padding:10px 12px;
+            background:#fffbeb;
+            border-left:4px solid var(--accent);
+            border-radius:var(--radius-sm);
+            font-size:0.86em;
+            line-height:1.6;
+        }
+
+        .schedule-new {
+            margin-top:10px;
+            padding:10px 12px;
+            background:#ecfdf5;
+            border-left:4px solid var(--passed);
+            border-radius:var(--radius-sm);
+            font-size:0.86em;
+            line-height:1.6;
+        }
+
         @media (max-width:820px) {
             .sidebar { width:200px; }
             .btn { padding:5px 10px; font-size:0.8em; }
             .table-toolbar { gap:4px; }
         }
+
         @media (max-width:600px) {
             html { font-size: 15px; }
-            .main-layout { flex-direction:column; padding:8px; }
-            .sidebar { width:100%; max-height:none; position:static; flex-direction:row; flex-wrap:wrap; overflow-x:auto; }
+
+            .main-layout {
+                flex-direction:column;
+                padding:8px;
+            }
+
+            .sidebar {
+                width:100%;
+                max-height:none;
+                position:static;
+                flex-direction:row;
+                flex-wrap:wrap;
+                overflow-x:auto;
+            }
+
             .sidebar h3 { display:none; }
-            .sidebar .item { flex-shrink:0; padding:7px 11px; font-size:0.82em; border-radius:20px; }
-            .content-area { padding:10px; }
-            .table-scroll { max-height:45vh; }
-            table { font-size:0.8em; min-width:400px; }
-            .student-id { font-size:0.8em; }
+
+            .sidebar .item {
+                flex-shrink:0;
+                padding:7px 11px;
+                font-size:0.82em;
+                border-radius:20px;
+            }
+
+            .sidebar .add-btn {
+                width:auto;
+                margin-top:0;
+                border-radius:20px;
+                padding:7px 12px;
+            }
+
+            .content-area {
+                padding:10px;
+            }
+
+            .table-scroll {
+                max-height:45vh;
+            }
+
+            table {
+                font-size:0.8em;
+                min-width:400px;
+            }
+
+            .student-id {
+                font-size:0.8em;
+            }
+
+            .batch-input {
+                width:82px;
+            }
+
+            .modal {
+                padding:18px;
+                max-height:88vh;
+            }
         }
     </style>
 </head>
+
 <body>
     <nav class="top-nav">
         <span class="logo"><span class="icon">🧬</span>生物小测登记</span>
@@ -185,17 +794,31 @@
 
     <div class="main-layout">
         <aside class="sidebar" id="sidebar"></aside>
-        <main class="content-area" id="contentArea"><div class="empty-state">📂 请选择或创建班级</div></main>
+        <main class="content-area" id="contentArea">
+            <div class="empty-state">📂 请选择或创建班级</div>
+        </main>
     </div>
+
     <div id="modalContainer"></div>
     <div id="toastContainer"></div>
 
     <script>
         (() => {
             const STORAGE_KEY = 'testManagerData_v10';
-            let appData = { version:10, classes:{}, classOrder:[] };
-            let currentView = 'classes', currentClassId = null, currentThemeIndex = null, selectedColumn = 'main', editMode = false;
-            let studentColWidth = 120; // 学号列宽度，可拖拽调整
+
+            let appData = {
+                version: 10,
+                classes: {},
+                classOrder: []
+            };
+
+            let currentView = 'classes';
+            let currentClassId = null;
+            let currentThemeIndex = null;
+            let selectedColumn = 'main';
+            let editMode = false;
+
+            let studentColWidth = 120;
 
             function load() {
                 try {
@@ -204,150 +827,344 @@
                         const parsed = JSON.parse(raw);
                         if (!parsed.classes) parsed.classes = {};
                         if (!Array.isArray(parsed.classOrder)) parsed.classOrder = Object.keys(parsed.classes);
+
                         Object.values(parsed.classes).forEach(c => {
-                            if (c.students && c.students.length && typeof c.students[0] === 'string') {
-                                c.students = c.students.map(id => ({ id, name: '' }));
+                            if (!Array.isArray(c.students)) c.students = [];
+                            if (!Array.isArray(c.themes)) c.themes = [];
+
+                            if (c.students.length && typeof c.students[0] === 'string') {
+                                c.students = c.students.map(id => ({
+                                    id,
+                                    name: ''
+                                }));
                             }
+
+                            c.themes.forEach(t => {
+                                if (!t.main) t.main = {};
+                                if (!Array.isArray(t.retests)) t.retests = [];
+                            });
                         });
+
                         appData = parsed;
                     }
-                } catch (e) { console.warn('数据加载失败', e); }
+                } catch (e) {
+                    console.warn('数据加载失败', e);
+                }
             }
-            function save() { localStorage.setItem(STORAGE_KEY, JSON.stringify(appData)); }
 
-            function getStudents(cid) { return appData.classes[cid]?.students || []; }
-            function getStudentIds(cid) { return getStudents(cid).map(s => s.id); }
-            function getStudentName(cid, id) { const s = getStudents(cid).find(s => s.id === id); return s ? s.name : ''; }
-            function getThemeData(cid, idx) { return appData.classes[cid]?.themes[idx]; }
+            function save() {
+                localStorage.setItem(STORAGE_KEY, JSON.stringify(appData));
+            }
+
+            function getStudents(cid) {
+                return appData.classes[cid]?.students || [];
+            }
+
+            function getStudentIds(cid) {
+                return getStudents(cid).map(s => s.id);
+            }
+
+            function getStudentName(cid, id) {
+                const s = getStudents(cid).find(s => s.id === id);
+                return s ? s.name : '';
+            }
+
+            function getThemeData(cid, idx) {
+                return appData.classes[cid]?.themes[idx];
+            }
 
             function cellStatus(cid, tidx, col, sid) {
                 const t = getThemeData(cid, tidx);
                 if (!t) return 0;
+
                 if (col === 'main') return t.main[sid] ?? 0;
+
                 const i = parseInt(col);
+
                 if ((t.main[sid] ?? 0) === 1) return 1;
-                for (let k=0; k<i; k++) if ((t.retests[k]?.data?.[sid] ?? 0) === 1) return 1;
+
+                for (let k = 0; k < i; k++) {
+                    if ((t.retests[k]?.data?.[sid] ?? 0) === 1) return 1;
+                }
+
                 return t.retests[i]?.data?.[sid] ?? 0;
             }
+
             function isReadonly(cid, tidx, col, sid) {
                 if (col === 'main') return false;
+
                 const t = getThemeData(cid, tidx);
+                if (!t) return true;
+
                 if ((t.main[sid] ?? 0) === 1) return true;
+
                 const i = parseInt(col);
-                for (let k=0; k<i; k++) if ((t.retests[k]?.data?.[sid] ?? 0) === 1) return true;
+
+                for (let k = 0; k < i; k++) {
+                    if ((t.retests[k]?.data?.[sid] ?? 0) === 1) return true;
+                }
+
                 return false;
             }
+
             function setCell(cid, tidx, col, sid, val) {
                 if (isReadonly(cid, tidx, col, sid)) return;
+
                 const t = getThemeData(cid, tidx);
-                if (col === 'main') t.main[sid] = val;
-                else { const i = parseInt(col); if (!t.retests[i]) return; if (!t.retests[i].data) t.retests[i].data = {}; t.retests[i].data[sid] = val; }
+                if (!t) return;
+
+                if (col === 'main') {
+                    t.main[sid] = val;
+                } else {
+                    const i = parseInt(col);
+                    if (!t.retests[i]) return;
+                    if (!t.retests[i].data) t.retests[i].data = {};
+                    t.retests[i].data[sid] = val;
+                }
+
                 save();
             }
+
             function getFinalStatus(cid, tidx, sid) {
                 const t = getThemeData(cid, tidx);
                 if (!t) return 0;
-                if (t.retests && t.retests.length) return cellStatus(cid, tidx, String(t.retests.length-1), sid);
+
+                if (t.retests && t.retests.length) {
+                    return cellStatus(cid, tidx, String(t.retests.length - 1), sid);
+                }
+
                 return cellStatus(cid, tidx, 'main', sid);
             }
 
-            function esc(s) { const d = document.createElement('div'); d.textContent = s; return d.innerHTML; }
-            function toast(m) { const t = document.createElement('div'); t.className='toast'; t.textContent = m; document.getElementById('toastContainer').appendChild(t); setTimeout(() => { t.style.opacity='0'; t.style.transition='opacity 0.3s'; setTimeout(()=>t.remove(),300); },1800); }
-            function closeAllModals() { document.getElementById('modalContainer').innerHTML = ''; }
-            window.closeModal = (id) => document.getElementById(id)?.remove();
+            function esc(s) {
+                const d = document.createElement('div');
+                d.textContent = s ?? '';
+                return d.innerHTML;
+            }
 
-            // 学号列宽度拖拽调整
+            function toast(m) {
+                const t = document.createElement('div');
+                t.className = 'toast';
+                t.textContent = m;
+                document.getElementById('toastContainer').appendChild(t);
+
+                setTimeout(() => {
+                    t.style.opacity = '0';
+                    t.style.transition = 'opacity 0.3s';
+                    setTimeout(() => t.remove(), 300);
+                }, 1800);
+            }
+
+            function closeAllModals() {
+                document.getElementById('modalContainer').innerHTML = '';
+            }
+
+            window.closeAllModals = closeAllModals;
+
+            window.closeModal = (id) => {
+                document.getElementById(id)?.remove();
+            };
+
             function startResize(e) {
                 e.preventDefault();
                 e.stopPropagation();
+
                 const startX = e.clientX || (e.touches && e.touches[0].clientX);
                 const startWidth = studentColWidth;
+
                 const onMove = (moveEvent) => {
                     const clientX = moveEvent.clientX || (moveEvent.touches && moveEvent.touches[0].clientX);
                     const newWidth = Math.max(60, startWidth + (clientX - startX));
+
                     studentColWidth = newWidth;
+
                     document.querySelectorAll('.student-id, #tableHead th:first-child').forEach(el => {
                         el.style.width = newWidth + 'px';
                     });
                 };
+
                 const onEnd = () => {
                     document.removeEventListener('mousemove', onMove);
                     document.removeEventListener('mouseup', onEnd);
                     document.removeEventListener('touchmove', onMove);
                     document.removeEventListener('touchend', onEnd);
                 };
+
                 document.addEventListener('mousemove', onMove);
                 document.addEventListener('mouseup', onEnd);
                 document.addEventListener('touchmove', onMove);
                 document.addEventListener('touchend', onEnd);
             }
-            window.startResize = startResize; // 挂载到全局供内联事件调用
+
+            window.startResize = startResize;
 
             function renderSidebar() {
                 const sb = document.getElementById('sidebar');
+
                 if (currentView === 'classes') {
                     const ids = appData.classOrder.filter(id => appData.classes[id]);
+
                     sb.innerHTML = '<h3>🏫 班级</h3>' +
-                        ids.map(id => `<div class="item${id===currentClassId?' active':''}" onclick="selectClass('${id}')">${esc(appData.classes[id].name)}<span class="badge">${appData.classes[id].students.length}人</span></div>`).join('') +
+                        ids.map(id => {
+                            const c = appData.classes[id];
+                            return `
+                                <div class="item${id === currentClassId ? ' active' : ''}" onclick="selectClass('${id}')">
+                                    ${esc(c.name)}
+                                    <span class="badge">${c.students.length}人</span>
+                                </div>`;
+                        }).join('') +
                         `<button class="btn btn-sm add-btn" onclick="createClass()">＋ 新建班级</button>`;
-                } else if (currentView === 'themes' && currentClassId) {
-                    const c = appData.classes[currentClassId];
-                    const themes = c?.themes || [];
-                    sb.innerHTML = `<div class="back-btn" onclick="goBackToClasses()">← 返回班级</div><h3>${esc(c.name)} · 小测</h3>` +
-                        themes.map((t,i) => `<div class="item${i===currentThemeIndex?' active':''}" onclick="selectTheme(${i})">${esc(t.name)}<span class="badge">✓${Object.values(t.main).filter(v=>v===1).length}</span></div>`).join('') +
-                        `<button class="btn btn-sm add-btn" onclick="createTheme()">＋ 新建小测</button>`;
-                } else if (currentView === 'table' && currentClassId && currentThemeIndex!==null) {
-                    const t = getThemeData(currentClassId, currentThemeIndex);
-                    sb.innerHTML = `<div class="back-btn" onclick="goBackToThemes()">← 返回小测</div><h3>📝 ${esc(t?.name||'')}</h3>`;
                 }
-                document.getElementById('navContext').textContent = currentClassId ? appData.classes[currentClassId]?.name||'生物小测' : '生物小测登记';
+
+                else if (currentView === 'themes' && currentClassId) {
+                    const c = appData.classes[currentClassId];
+                    if (!c) return goBackToClasses();
+
+                    const themes = c.themes || [];
+
+                    sb.innerHTML = `
+                        <div class="back-btn" onclick="goBackToClasses()">← 返回班级</div>
+                        <h3>${esc(c.name)} · 小测</h3>
+                    ` +
+                    themes.map((t, i) => `
+                        <div class="item${i === currentThemeIndex ? ' active' : ''}" onclick="selectTheme(${i})">
+                            ${esc(t.name)}
+                            <span class="badge">✓${Object.values(t.main || {}).filter(v => v === 1).length}</span>
+                        </div>
+                    `).join('') +
+                    `<button class="btn btn-sm add-btn" onclick="createTheme()">＋ 新建小测</button>`;
+                }
+
+                else if (currentView === 'table' && currentClassId && currentThemeIndex !== null) {
+                    const t = getThemeData(currentClassId, currentThemeIndex);
+
+                    sb.innerHTML = `
+                        <div class="back-btn" onclick="goBackToThemes()">← 返回小测</div>
+                        <h3>📝 ${esc(t?.name || '')}</h3>
+                    `;
+                }
+
+                document.getElementById('navContext').textContent =
+                    currentClassId ? appData.classes[currentClassId]?.name || '生物小测' : '生物小测登记';
             }
 
             function renderContent() {
                 const area = document.getElementById('contentArea');
+
                 if (currentView === 'classes') {
                     const ids = appData.classOrder.filter(id => appData.classes[id]);
-                    if (!ids.length) { area.innerHTML = '<div class="empty-state">🧬 暂无班级，点击侧边栏「＋新建班级」开始</div>'; return; }
+
+                    if (!ids.length) {
+                        area.innerHTML = '<div class="empty-state">🧬 暂无班级，点击侧边栏「＋新建班级」开始</div>';
+                        return;
+                    }
+
                     area.innerHTML = '<div class="card-list">' + ids.map(id => {
                         const c = appData.classes[id];
-                        return `<div class="card-item" onclick="selectClass('${id}')"><div class="info"><strong>${esc(c.name)}</strong><span class="meta">${c.students.length}名学生 · ${(c.themes||[]).length}次小测</span></div>
-                        <div class="actions"><button class="btn btn-sm" onclick="event.stopPropagation();editClass('${id}')">✏️</button><button class="btn btn-sm btn-danger" onclick="event.stopPropagation();deleteClass('${id}')">🗑</button></div></div>`;
+
+                        return `
+                            <div class="card-item" onclick="selectClass('${id}')">
+                                <div class="info">
+                                    <strong>${esc(c.name)}</strong>
+                                    <span class="meta">${c.students.length}名学生 · ${(c.themes || []).length}次小测</span>
+                                </div>
+                                <div class="actions">
+                                    <button class="btn btn-sm" onclick="event.stopPropagation();editClass('${id}')">✏️</button>
+                                    <button class="btn btn-sm btn-danger" onclick="event.stopPropagation();deleteClass('${id}')">🗑</button>
+                                </div>
+                            </div>
+                        `;
                     }).join('') + '</div>';
-                } else if (currentView === 'themes' && currentClassId) {
+                }
+
+                else if (currentView === 'themes' && currentClassId) {
                     const c = appData.classes[currentClassId];
                     const themes = c?.themes || [];
-                    area.innerHTML = `<div style="margin-bottom:14px;display:flex;gap:8px;"><button class="btn btn-sm" onclick="openScheduleModal()">📋 补测安排</button><button class="btn btn-sm" onclick="openOverviewModal()">📊 进度总览</button></div>
-                    <div class="card-list">` + (themes.length ? themes.map((t,i) => {
-                        const mainTime = new Date(t.createdAt).toLocaleString('zh-CN',{month:'numeric',day:'numeric',hour:'2-digit',minute:'2-digit'});
-                        const total = getStudentIds(currentClassId).length;
-                        const passed = Object.values(t.main).filter(v=>v===1).length;
-                        const pct = total>0?Math.round((passed/total)*100):0;
-                        return `<div class="card-item" onclick="selectTheme(${i})"><div class="info"><strong>${esc(t.name)}</strong><span class="meta">主测: ${mainTime} | 补测: ${t.retests?.length||0}次</span><div class="progress-mini"><div class="fill" style="width:${pct}%;"></div></div></div>
-                        <div class="actions"><span style="font-weight:700;color:var(--passed);">${pct}%</span><button class="btn btn-sm btn-danger" onclick="event.stopPropagation();deleteTheme(${i})">🗑</button></div></div>`;
-                    }).join('') : '<div class="empty-state">🧪 暂无小测记录</div>') + '</div>';
-                } else if (currentView === 'table' && currentClassId && currentThemeIndex!==null) {
+
+                    area.innerHTML = `
+                        <div style="margin-bottom:14px;display:flex;gap:8px;flex-wrap:wrap;">
+                            <button class="btn btn-sm" onclick="openScheduleModal()">📋 补测安排</button>
+                            <button class="btn btn-sm" onclick="openOverviewModal()">📊 进度总览</button>
+                        </div>
+                        <div class="card-list">
+                    ` +
+                    (
+                        themes.length
+                        ? themes.map((t, i) => {
+                            const mainTime = new Date(t.createdAt).toLocaleString('zh-CN', {
+                                month:'numeric',
+                                day:'numeric',
+                                hour:'2-digit',
+                                minute:'2-digit'
+                            });
+
+                            const total = getStudentIds(currentClassId).length;
+                            const passed = Object.values(t.main || {}).filter(v => v === 1).length;
+                            const pct = total > 0 ? Math.round((passed / total) * 100) : 0;
+
+                            return `
+                                <div class="card-item" onclick="selectTheme(${i})">
+                                    <div class="info">
+                                        <strong>${esc(t.name)}</strong>
+                                        <span class="meta">主测: ${mainTime} | 补测: ${t.retests?.length || 0}次</span>
+                                        <div class="progress-mini">
+                                            <div class="fill" style="width:${pct}%;"></div>
+                                        </div>
+                                    </div>
+                                    <div class="actions">
+                                        <span style="font-weight:700;color:var(--passed);">${pct}%</span>
+                                        <button class="btn btn-sm btn-danger" onclick="event.stopPropagation();deleteTheme(${i})">🗑</button>
+                                    </div>
+                                </div>
+                            `;
+                        }).join('')
+                        : '<div class="empty-state">🧪 暂无小测记录</div>'
+                    )
+                    + '</div>';
+                }
+
+                else if (currentView === 'table' && currentClassId && currentThemeIndex !== null) {
                     const c = appData.classes[currentClassId];
                     const theme = c?.themes[currentThemeIndex];
+
                     if (!theme) return;
+
                     const retests = theme.retests || [];
+
                     let opts = '<option value="main">📌 主测</option>';
-                    retests.forEach((r,i) => opts += `<option value="${i}">🔄 ${esc(r.name||'补测'+(i+1))}</option>`);
+                    retests.forEach((r, i) => {
+                        opts += `<option value="${i}">🔄 ${esc(r.name || '补测' + (i + 1))}</option>`;
+                    });
+
                     area.innerHTML = `
-                <div class="table-toolbar">
-                <span style="font-weight:700;">${esc(theme.name)}</span>
-                <button id="editBtn" class="btn btn-sm" onclick="toggleEdit()">✏️ 编辑</button>
-                <button id="saveBtn" class="btn btn-sm btn-primary" onclick="saveExitEdit()" style="display:none;">💾 保存</button>
-                <select class="col-selector" id="colSelector" onchange="onColChange()">${opts}</select>
-                <div class="batch-input-wrap"><input class="batch-input" id="batchInput" placeholder="学号,如03"></div>
-                <button class="btn btn-sm btn-pass" onclick="batchMark(1)">✅通过</button>
-                <button class="btn btn-sm btn-fail" onclick="batchMark(2)">❌未过</button>
-                <button class="btn btn-sm" onclick="batchMark(0)">○未测</button>
-                <button class="btn btn-sm" onclick="resetColumn()">🔄重置</button>
-                <button class="btn btn-sm" onclick="addRetest()">＋补测</button>
-                <button class="btn btn-sm btn-danger" onclick="delRetest()">－补测</button>
-                </div>
-                <div id="statsBar" class="stats-bar"></div>
-                <div class="table-scroll"><table><thead id="tableHead"></thead><tbody id="tableBody"></tbody></table></div>`;
+                        <div class="table-toolbar">
+                            <span style="font-weight:700;">${esc(theme.name)}</span>
+
+                            <button id="editBtn" class="btn btn-sm" onclick="toggleEdit()">✏️ 编辑</button>
+                            <button id="saveBtn" class="btn btn-sm btn-primary" onclick="saveExitEdit()" style="display:none;">💾 保存</button>
+
+                            <select class="col-selector" id="colSelector" onchange="onColChange()">${opts}</select>
+
+                            <div class="batch-input-wrap">
+                                <input class="batch-input" id="batchInput" placeholder="学号,如03">
+                            </div>
+
+                            <button class="btn btn-sm btn-pass" onclick="batchMark(1)">✅通过</button>
+                            <button class="btn btn-sm btn-fail" onclick="batchMark(2)">❌未过</button>
+                            <button class="btn btn-sm" onclick="batchMark(0)">○未测</button>
+                            <button class="btn btn-sm" onclick="resetColumn()">🔄重置</button>
+                        </div>
+
+                        <div id="statsBar" class="stats-bar"></div>
+
+                        <div class="table-scroll">
+                            <table>
+                                <thead id="tableHead"></thead>
+                                <tbody id="tableBody"></tbody>
+                            </table>
+                        </div>
+                    `;
+
                     updateTable();
                 }
             }
@@ -355,226 +1172,764 @@
             function updateTable() {
                 const c = appData.classes[currentClassId];
                 const theme = c?.themes[currentThemeIndex];
+
                 if (!theme) return;
+
                 const retests = theme.retests || [];
                 const ids = getStudentIds(currentClassId);
-                // 表头：学号列带拖拽手柄
-                document.getElementById('tableHead').innerHTML = `<tr>
-                    <th style="width:${studentColWidth}px; min-width:60px; position:relative;">
-                        学号<span class="resize-handle" onmousedown="startResize(event)" ontouchstart="startResize(event)"></span>
-                    </th>
-                    <th>主测</th>` +
-                    retests.map((r,i) => `<th>${esc(r.name||'补测'+(i+1))}</th>`).join('') + '</tr>';
+
+                document.getElementById('tableHead').innerHTML = `
+                    <tr>
+                        <th style="width:${studentColWidth}px; min-width:60px; position:relative;">
+                            学号
+                            <span class="resize-handle" onmousedown="startResize(event)" ontouchstart="startResize(event)"></span>
+                        </th>
+
+                        <th class="test-th">
+                            <span class="th-inner">
+                                主测
+                                <button class="col-action-btn add" title="新增补测列" onclick="event.stopPropagation();addRetest()">＋</button>
+                            </span>
+                        </th>
+
+                        ${retests.map((r, i) => `
+                            <th class="test-th">
+                                <span class="th-inner">
+                                    ${esc(r.name || '补测' + (i + 1))}
+                                    <button class="col-action-btn del" title="删除该补测列" onclick="event.stopPropagation();deleteRetestAt(${i})">－</button>
+                                </span>
+                            </th>
+                        `).join('')}
+                    </tr>
+                `;
+
                 let b = '';
+
                 ids.forEach(sid => {
                     const sname = getStudentName(currentClassId, sid);
                     const ms = cellStatus(currentClassId, currentThemeIndex, 'main', sid);
-                    b += `<tr><td class="student-id" style="width:${studentColWidth}px; min-width:60px;"><span class="sid-text">${sid}</span>${sname?`<span class="sname">${esc(sname)}</span>`:''}</td>`;
-                    b += `<td class="${cls(ms)}" onclick="cellClick('main','${sid}')">${lbl(ms)}</td>`;
-                    retests.forEach((r,i) => {
+
+                    b += `
+                        <tr>
+                            <td class="student-id" style="width:${studentColWidth}px; min-width:60px;">
+                                <span class="sid-text">${sid}</span>
+                                ${sname ? `<span class="sname">${esc(sname)}</span>` : ''}
+                            </td>
+                            <td class="${cls(ms)}" onclick="cellClick('main','${sid}')">${lbl(ms)}</td>
+                    `;
+
+                    retests.forEach((r, i) => {
                         const ro = isReadonly(currentClassId, currentThemeIndex, String(i), sid);
                         const v = cellStatus(currentClassId, currentThemeIndex, String(i), sid);
-                        b += `<td class="${cls(v)}${ro?' readonly':''}" onclick="cellClick('${i}','${sid}')">${lbl(v)}</td>`;
+
+                        b += `
+                            <td class="${cls(v)}${ro ? ' readonly' : ''}" onclick="cellClick('${i}','${sid}')">
+                                ${lbl(v)}
+                            </td>
+                        `;
                     });
+
                     b += '</tr>';
                 });
+
                 document.getElementById('tableBody').innerHTML = b;
                 document.getElementById('colSelector').value = selectedColumn;
-                updateEditUI(); updateStatsBar();
+
+                updateEditUI();
+                updateStatsBar();
             }
+
             function updateStatsBar() {
                 const bar = document.getElementById('statsBar');
                 if (!bar) return;
+
                 const ids = getStudentIds(currentClassId);
-                let pass=0,fail=0,untest=0;
+
+                let pass = 0;
+                let fail = 0;
+                let untest = 0;
+
                 ids.forEach(sid => {
                     const v = cellStatus(currentClassId, currentThemeIndex, selectedColumn, sid);
-                    if (v===1) pass++; else if (v===2) fail++; else untest++;
+
+                    if (v === 1) pass++;
+                    else if (v === 2) fail++;
+                    else untest++;
                 });
-                bar.innerHTML = `<span class="stat pass">✅通过 ${pass}</span><span class="stat fail">❌未过 ${fail}</span><span class="stat untest">○未测 ${untest}</span>`;
+
+                bar.innerHTML = `
+                    <span class="stat pass">✅通过 ${pass}</span>
+                    <span class="stat fail">❌未过 ${fail}</span>
+                    <span class="stat untest">○未测 ${untest}</span>
+                `;
             }
-            function cls(s) { return s===1?'st-passed':s===2?'st-failed':'st-untested'; }
-            function lbl(s) { return s===1?'✓':s===2?'✗':'○'; }
+
+            function cls(s) {
+                return s === 1 ? 'st-passed' : s === 2 ? 'st-failed' : 'st-untested';
+            }
+
+            function lbl(s) {
+                return s === 1 ? '✓' : s === 2 ? '✗' : '○';
+            }
+
             function updateEditUI() {
-                const eb = document.getElementById('editBtn'), sb = document.getElementById('saveBtn');
-                if (eb) { eb.style.display = editMode?'none':''; sb.style.display = editMode?'':'none'; }
+                const eb = document.getElementById('editBtn');
+                const sb = document.getElementById('saveBtn');
+
+                if (eb && sb) {
+                    eb.style.display = editMode ? 'none' : '';
+                    sb.style.display = editMode ? '' : 'none';
+                }
             }
-            window.toggleEdit = () => { editMode=true; updateEditUI(); toast('🔓 编辑模式开启'); };
-            window.saveExitEdit = () => { editMode=false; updateEditUI(); save(); toast('💾 已保存'); };
-            window.cellClick = (col,sid) => {
+
+            window.toggleEdit = () => {
+                editMode = true;
+                updateEditUI();
+                toast('🔓 编辑模式开启');
+            };
+
+            window.saveExitEdit = () => {
+                editMode = false;
+                updateEditUI();
+                save();
+                toast('💾 已保存');
+            };
+
+            window.cellClick = (col, sid) => {
                 if (!editMode) return toast('请先点击编辑');
-                if (isReadonly(currentClassId, currentThemeIndex, col, sid)) return toast('该记录已锁定');
+
+                if (isReadonly(currentClassId, currentThemeIndex, col, sid)) {
+                    return toast('该记录已锁定');
+                }
+
                 const cur = cellStatus(currentClassId, currentThemeIndex, col, sid);
-                setCell(currentClassId, currentThemeIndex, col, sid, (cur+1)%3);
+                setCell(currentClassId, currentThemeIndex, col, sid, (cur + 1) % 3);
+
                 updateTable();
             };
+
             window.batchMark = (status) => {
                 if (!editMode) return toast('请先编辑');
+
                 const raw = document.getElementById('batchInput')?.value.trim();
                 if (!raw) return toast('输入学号');
+
                 const ids = getStudentIds(currentClassId);
-                const valid = raw.split(/[,，\s]+/).filter(p=>p).map(p=>String(parseInt(p)).padStart(2,'0')).filter(id=>ids.includes(id));
+
+                const valid = raw
+                    .split(/[,，\s]+/)
+                    .filter(p => p)
+                    .map(p => String(parseInt(p)).padStart(2, '0'))
+                    .filter(id => ids.includes(id));
+
                 if (!valid.length) return toast('无效学号');
-                valid.forEach(sid => setCell(currentClassId, currentThemeIndex, selectedColumn, sid, status));
+
+                valid.forEach(sid => {
+                    setCell(currentClassId, currentThemeIndex, selectedColumn, sid, status);
+                });
+
                 document.getElementById('batchInput').value = '';
-                updateTable(); toast('已标记');
+
+                updateTable();
+                toast('已标记');
             };
-            window.onColChange = () => { selectedColumn = document.getElementById('colSelector').value; updateTable(); };
+
+            window.onColChange = () => {
+                selectedColumn = document.getElementById('colSelector').value;
+                updateTable();
+            };
+
             window.resetColumn = () => {
                 if (!editMode) return toast('请编辑');
+
                 const t = getThemeData(currentClassId, currentThemeIndex);
-                if (selectedColumn==='main') t.main = {}; else { const i=parseInt(selectedColumn); if (t.retests[i]) t.retests[i].data = {}; }
-                save(); updateTable(); toast('已重置');
+                if (!t) return;
+
+                if (selectedColumn === 'main') {
+                    t.main = {};
+                } else {
+                    const i = parseInt(selectedColumn);
+                    if (t.retests[i]) t.retests[i].data = {};
+                }
+
+                save();
+                updateTable();
+                toast('已重置');
             };
+
             window.addRetest = () => {
                 const t = getThemeData(currentClassId, currentThemeIndex);
-                const name = prompt('补测名称','补测'+(t.retests.length+1));
+                if (!t) return;
+
+                const name = prompt('补测名称', '补测' + (t.retests.length + 1));
                 if (!name?.trim()) return;
-                t.retests.push({ name:name.trim(), data:{}, createdAt:new Date().toISOString() });
-                selectedColumn = String(t.retests.length-1);
-                save(); renderContent(); updateTable(); toast('已添加补测');
+
+                t.retests.push({
+                    name: name.trim(),
+                    data: {},
+                    createdAt: new Date().toISOString()
+                });
+
+                selectedColumn = String(t.retests.length - 1);
+
+                save();
+                renderContent();
+                toast('已添加补测列');
             };
-            window.delRetest = () => {
-                if (selectedColumn==='main') return toast('选补测列');
+
+            window.deleteRetestAt = (i) => {
                 const t = getThemeData(currentClassId, currentThemeIndex);
-                const i = parseInt(selectedColumn);
-                if (!t.retests[i] || !confirm('删除该补测列？')) return;
-                t.retests.splice(i,1); selectedColumn='main';
-                save(); renderContent(); updateTable(); toast('已删除');
+                if (!t || !t.retests[i]) return;
+
+                const name = t.retests[i].name || '补测' + (i + 1);
+
+                if (!confirm(`确定删除「${name}」这一列吗？`)) return;
+
+                t.retests.splice(i, 1);
+
+                if (selectedColumn !== 'main') {
+                    const sel = parseInt(selectedColumn);
+
+                    if (sel === i) {
+                        selectedColumn = 'main';
+                    } else if (sel > i) {
+                        selectedColumn = String(sel - 1);
+                    }
+                }
+
+                save();
+                renderContent();
+                toast('已删除补测列');
+            };
+
+            window.delRetest = () => {
+                if (selectedColumn === 'main') return toast('请选择补测列');
+                window.deleteRetestAt(parseInt(selectedColumn));
             };
 
             window.createClass = () => showClassModal();
-            window.editClass = (id) => { const c=appData.classes[id]; showClassModal(id, c.name, c.students.map(s=>s.name?s.id+' '+s.name:s.id).join('\n')); };
-            function showClassModal(id=null, name='', list='') {
+
+            window.editClass = (id) => {
+                const c = appData.classes[id];
+
+                showClassModal(
+                    id,
+                    c.name,
+                    c.students.map(s => s.name ? s.id + ' ' + s.name : s.id).join('\n')
+                );
+            };
+
+            function showClassModal(id = null, name = '', list = '') {
                 document.getElementById('modalContainer').innerHTML = `
-            <div class="modal-overlay" id="classModal" onclick="if(event.target===this)closeModal('classModal')">
-            <div class="modal"><button class="close-btn" onclick="closeModal('classModal')">✕</button>
-            <h2>${id?'编辑':'新建'}班级</h2>
-            <input id="className" placeholder="班级名称" value="${esc(name)}">
-            <textarea id="studentList" rows="6" placeholder="学号+姓名，每行一个&#10;例如：01 张三">${esc(list)}</textarea>
-            <button class="btn btn-primary" onclick="saveClass('${id||''}')" style="width:100%;">保存</button></div></div>`;
+                    <div class="modal-overlay" id="classModal" onclick="if(event.target===this)closeModal('classModal')">
+                        <div class="modal">
+                            <button class="close-btn" onclick="closeModal('classModal')">✕</button>
+                            <h2>${id ? '编辑' : '新建'}班级</h2>
+
+                            <input id="className" placeholder="班级名称" value="${esc(name)}">
+
+                            <textarea id="studentList" rows="6" placeholder="学号+姓名，每行一个&#10;例如：01 张三">${esc(list)}</textarea>
+
+                            <button class="btn btn-primary" onclick="saveClass('${id || ''}')" style="width:100%;justify-content:center;">保存</button>
+                        </div>
+                    </div>
+                `;
+
                 window.saveClass = (cid) => {
                     const n = document.getElementById('className').value.trim();
                     const raw = document.getElementById('studentList').value.trim();
+
                     if (!n) return toast('名称必填');
+
                     const students = parseStudents(raw);
                     if (!students.length) return toast('名单为空');
-                    if (cid) { appData.classes[cid].name=n; appData.classes[cid].students=students; }
-                    else { const newId=Date.now().toString(36); appData.classes[newId]={name:n,students,themes:[]}; appData.classOrder.push(newId); cid=newId; }
-                    save(); closeModal('classModal');
-                    if (currentView==='classes') { currentClassId=cid; currentView='themes'; }
-                    renderSidebar(); renderContent(); toast('班级已保存');
+
+                    if (cid) {
+                        appData.classes[cid].name = n;
+                        appData.classes[cid].students = students;
+                    } else {
+                        const newId = Date.now().toString(36);
+
+                        appData.classes[newId] = {
+                            name: n,
+                            students,
+                            themes: []
+                        };
+
+                        appData.classOrder.push(newId);
+                        cid = newId;
+                    }
+
+                    save();
+                    closeModal('classModal');
+
+                    if (currentView === 'classes') {
+                        currentClassId = cid;
+                        currentView = 'themes';
+                    }
+
+                    renderSidebar();
+                    renderContent();
+
+                    toast('班级已保存');
                 };
             }
+
             function parseStudents(raw) {
                 if (!raw) return [];
+
                 const range = raw.match(/^(\d+)-(\d+)$/);
+
                 if (range) {
-                    const s=parseInt(range[1]),e=parseInt(range[2]);
-                    if (!isNaN(s)&&!isNaN(e)&&s<=e) return Array.from({length:e-s+1},(_,i)=>({id:String(s+i).padStart(2,'0'),name:''}));
+                    const s = parseInt(range[1]);
+                    const e = parseInt(range[2]);
+
+                    if (!isNaN(s) && !isNaN(e) && s <= e) {
+                        return Array.from({
+                            length: e - s + 1
+                        }, (_, i) => ({
+                            id: String(s + i).padStart(2, '0'),
+                            name: ''
+                        }));
+                    }
                 }
-                const lines = raw.split('\n').filter(l=>l.trim());
+
+                const lines = raw.split('\n').filter(l => l.trim());
                 const res = [];
+
                 lines.forEach(line => {
-                    const parts = line.split(/[,\s\t]+/).filter(p=>p);
-                    if (parts.length===0) return;
-                    const id = String(parseInt(parts[0])).padStart(2,'0');
-                    if (/^\d{2}$/.test(id)) res.push({id, name:parts.slice(1).join(' ')});
+                    const parts = line.split(/[,\s\t]+/).filter(p => p);
+                    if (parts.length === 0) return;
+
+                    const id = String(parseInt(parts[0])).padStart(2, '0');
+
+                    if (/^\d{2}$/.test(id)) {
+                        res.push({
+                            id,
+                            name: parts.slice(1).join(' ')
+                        });
+                    }
                 });
-                return res.sort((a,b)=>a.id.localeCompare(b.id));
+
+                return res.sort((a, b) => a.id.localeCompare(b.id));
             }
+
             window.deleteClass = (id) => {
                 if (!confirm('删除班级？')) return;
-                delete appData.classes[id]; appData.classOrder = appData.classOrder.filter(x=>x!==id);
-                if (currentClassId===id) { currentClassId=null; currentView='classes'; }
-                save(); renderSidebar(); renderContent(); toast('已删除');
+
+                delete appData.classes[id];
+                appData.classOrder = appData.classOrder.filter(x => x !== id);
+
+                if (currentClassId === id) {
+                    currentClassId = null;
+                    currentView = 'classes';
+                }
+
+                save();
+                renderSidebar();
+                renderContent();
+
+                toast('已删除');
             };
 
             window.createTheme = () => {
                 const c = appData.classes[currentClassId];
-                const last = c.themes?.length ? c.themes[c.themes.length-1] : null;
+
+                const last = c.themes?.length ? c.themes[c.themes.length - 1] : null;
+
                 let forced = [];
-                if (last) forced = getStudentIds(currentClassId).filter(sid => getFinalStatus(currentClassId, c.themes.length-1, sid)!==1);
+
+                if (last) {
+                    forced = getStudentIds(currentClassId).filter(sid => {
+                        return getFinalStatus(currentClassId, c.themes.length - 1, sid) !== 1;
+                    });
+                }
+
                 document.getElementById('modalContainer').innerHTML = `
-            <div class="modal-overlay" id="themeModal"><div class="modal"><button class="close-btn" onclick="closeModal('themeModal')">✕</button>
-            <h2>新建小测</h2><input id="themeName" placeholder="如：第一章测验">
-            ${last?`<p style="color:#b45309;">上次有 ${forced.length} 人未过/未测，将默认未测</p>`:''}
-            <div class="btn-row"><button class="btn btn-pass" onclick="finalTheme(1)">全员通过</button><button class="btn btn-fail" onclick="finalTheme(2)">全员未过</button><button class="btn btn-sm" onclick="finalTheme(0)">全员未测</button></div></div></div>`;
+                    <div class="modal-overlay" id="themeModal" onclick="if(event.target===this)closeModal('themeModal')">
+                        <div class="modal">
+                            <button class="close-btn" onclick="closeModal('themeModal')">✕</button>
+                            <h2>新建小测</h2>
+
+                            <input id="themeName" placeholder="如：第一章测验">
+
+                            ${
+                                last
+                                ? `<p style="color:#b45309;background:#fffbeb;padding:8px 10px;border-radius:8px;margin-bottom:8px;">
+                                    上次有 ${forced.length} 人未过/未测，将默认未测
+                                   </p>`
+                                : ''
+                            }
+
+                            <div class="btn-row">
+                                <button class="btn btn-pass" onclick="finalTheme(1)">全员通过</button>
+                                <button class="btn btn-fail" onclick="finalTheme(2)">全员未过</button>
+                                <button class="btn btn-sm" onclick="finalTheme(0)">全员未测</button>
+                            </div>
+                        </div>
+                    </div>
+                `;
+
                 window.finalTheme = (def) => {
                     const name = document.getElementById('themeName').value.trim();
                     if (!name) return toast('名称必填');
-                    const main = {}; getStudentIds(currentClassId).forEach(sid => main[sid]=forced.includes(sid)?0:def);
-                    c.themes.push({ name, main, retests:[], createdAt:new Date().toISOString() });
-                    save(); closeModal('themeModal');
-                    currentThemeIndex = c.themes.length-1; currentView='table'; selectedColumn='main'; editMode=false;
-                    renderSidebar(); renderContent(); toast('小测已创建');
+
+                    const main = {};
+
+                    getStudentIds(currentClassId).forEach(sid => {
+                        main[sid] = forced.includes(sid) ? 0 : def;
+                    });
+
+                    c.themes.push({
+                        name,
+                        main,
+                        retests: [],
+                        createdAt: new Date().toISOString()
+                    });
+
+                    save();
+                    closeModal('themeModal');
+
+                    currentThemeIndex = c.themes.length - 1;
+                    currentView = 'table';
+                    selectedColumn = 'main';
+                    editMode = false;
+
+                    renderSidebar();
+                    renderContent();
+
+                    toast('小测已创建');
                 };
             };
+
             window.deleteTheme = (idx) => {
                 if (!confirm('删除小测？')) return;
-                appData.classes[currentClassId].themes.splice(idx,1); save();
-                if (currentThemeIndex===idx) { currentThemeIndex=null; currentView='themes'; }
-                else if (currentThemeIndex>idx) currentThemeIndex--;
-                renderSidebar(); renderContent(); toast('已删除');
+
+                appData.classes[currentClassId].themes.splice(idx, 1);
+
+                save();
+
+                if (currentThemeIndex === idx) {
+                    currentThemeIndex = null;
+                    currentView = 'themes';
+                } else if (currentThemeIndex > idx) {
+                    currentThemeIndex--;
+                }
+
+                renderSidebar();
+                renderContent();
+
+                toast('已删除');
             };
 
             window.openScheduleModal = () => {
                 if (!currentClassId) return toast('无班级');
+
                 const themes = appData.classes[currentClassId]?.themes;
                 if (!themes?.length) return toast('无小测');
-                const opts = themes.map((t,i)=>`<option value="${i}">${esc(t.name)}</option>`).join('');
+
+                const opts = themes.map((t, i) => `<option value="${i}">${esc(t.name)}</option>`).join('');
+
                 document.getElementById('modalContainer').innerHTML = `
-                <div class="modal-overlay" id="schedModal"><div class="modal"><button class="close-btn" onclick="closeModal('schedModal')">✕</button>
-                <h2>📋 补测安排（最早未过优先）</h2>
-                <select id="newTestSel">${opts}</select><button class="btn btn-primary btn-sm" onclick="calcSchedule()">计算</button>
-                <div id="schedResult"></div></div></div>`;
+                    <div class="modal-overlay" id="schedModal" onclick="if(event.target===this)closeModal('schedModal')">
+                        <div class="modal">
+                            <button class="close-btn" onclick="closeModal('schedModal')">✕</button>
+                            <h2>📋 补测安排</h2>
+
+                            <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:10px;">
+                                <span style="font-weight:600;font-size:0.86em;">本次小测：</span>
+                                <select id="newTestSel" style="flex:1;min-width:140px;">${opts}</select>
+                                <button class="btn btn-primary btn-sm" onclick="calcSchedule()">计算</button>
+                            </div>
+
+                            <p style="font-size:0.78em;color:var(--text-muted);margin-bottom:8px;">
+                                系统会检查所选小测之前的记录，优先安排最早未通过的小测补测；其余学生可参加本次小测。
+                            </p>
+
+                            <div id="schedResult"></div>
+                        </div>
+                    </div>
+                `;
+
                 window.calcSchedule = () => {
                     const newIdx = parseInt(document.getElementById('newTestSel').value);
                     const students = getStudents(currentClassId);
+
                     const earlyMap = new Map();
-                    students.forEach(s => { for (let i=0;i<themes.length;i++) if (getFinalStatus(currentClassId,i,s.id)!==1) { earlyMap.set(s.id,i); break; } });
-                    const groups = {}; const newIds = [];
-                    students.forEach(s => { if (!earlyMap.has(s.id)) newIds.push(s.id); else { const tidx=earlyMap.get(s.id); if (!groups[tidx]) groups[tidx]={name:themes[tidx].name,students:[]}; groups[tidx].students.push(s); } });
-                    let html='';
-                    if (Object.keys(groups).length) {
-                        html+='<h4 style="color:#b45309;">🔄 需补测</h4>';
-                        for (const [tidx,grp] of Object.entries(groups)) {
-                            html+=`<div class="schedule-group"><strong>${esc(grp.name)}</strong> (${grp.students.length}人)：${grp.students.map(s=>s.id+(s.name?' '+s.name:'')).join('、')}</div>`;
+
+                    students.forEach(s => {
+                        for (let i = 0; i < newIdx; i++) {
+                            if (getFinalStatus(currentClassId, i, s.id) !== 1) {
+                                earlyMap.set(s.id, i);
+                                break;
+                            }
                         }
-                    } else html+='<p>✅ 无需补测</p>';
-                    html+=`<div class="schedule-new"><strong>🆕 新测「${esc(themes[newIdx].name)}」</strong> (${newIds.length}人)：${newIds.map(id=>{const s=students.find(s=>s.id===id);return s?s.id+(s.name?' '+s.name:''):id}).join('、')||'无'}</div>`;
+                    });
+
+                    const groups = {};
+                    const newIds = [];
+
+                    students.forEach(s => {
+                        if (!earlyMap.has(s.id)) {
+                            newIds.push(s.id);
+                        } else {
+                            const tidx = earlyMap.get(s.id);
+
+                            if (!groups[tidx]) {
+                                groups[tidx] = {
+                                    name: themes[tidx].name,
+                                    students: []
+                                };
+                            }
+
+                            groups[tidx].students.push(s);
+                        }
+                    });
+
+                    let html = '';
+
+                    if (Object.keys(groups).length) {
+                        html += '<h4 style="color:#b45309;">🔄 需补测</h4>';
+
+                        for (const [tidx, grp] of Object.entries(groups)) {
+                            html += `
+                                <div class="schedule-group">
+                                    <strong>${esc(grp.name)}</strong>
+                                    (${grp.students.length}人)：
+                                    ${grp.students.map(s => s.id + (s.name ? ' ' + esc(s.name) : '')).join('、')}
+                                </div>
+                            `;
+                        }
+                    } else {
+                        html += '<p style="color:var(--passed);font-weight:700;">✅ 无需补测</p>';
+                    }
+
+                    const newList = newIds.map(id => {
+                        const s = students.find(x => x.id === id);
+                        return s ? s.id + (s.name ? ' ' + esc(s.name) : '') : id;
+                    }).join('、') || '无';
+
+                    html += `
+                        <div class="schedule-new">
+                            <strong>🆕 可参加「${esc(themes[newIdx].name)}」</strong>
+                            (${newIds.length}人)：<br>
+                            ${newList}
+                        </div>
+                    `;
+
                     document.getElementById('schedResult').innerHTML = html;
                 };
             };
+
             window.openOverviewModal = () => {
                 if (!currentClassId) return toast('无班级');
+
                 const themes = appData.classes[currentClassId]?.themes;
                 if (!themes?.length) return toast('无小测');
+
                 const students = getStudents(currentClassId);
-                let t = '<table class="matrix-table"><thead><tr><th>学号</th>';
-                themes.forEach(th => t+=`<th>${esc(th.name.slice(0,6))}</th>`);
-                t+='</tr></thead><tbody>';
-                students.forEach(s => {
-                    t+=`<tr><td>${s.id}</td>`;
-                    themes.forEach((th,i) => {
-                        const st = getFinalStatus(currentClassId,i,s.id);
-                        t+=`<td class="${st===1?'mat-passed':st===2?'mat-failed':'mat-untested'}" onclick="closeAllModals();selectTheme(${i})">${st===1?'✓':st===2?'✗':'○'}</td>`;
-                    });
-                    t+='</tr>';
+                const className = appData.classes[currentClassId]?.name || '班级';
+
+                let t = '<table class="matrix-table"><thead><tr><th>学号</th><th>姓名</th>';
+
+                themes.forEach(th => {
+                    t += `<th title="${esc(th.name)}">${esc(th.name.slice(0, 6))}</th>`;
                 });
-                t+='</tbody></table>';
-                document.getElementById('modalContainer').innerHTML = `<div class="modal-overlay" id="overviewModal"><div class="modal"><button class="close-btn" onclick="closeModal('overviewModal')">✕</button><h2>📊 进度总览</h2><div style="overflow:auto;">${t}</div></div></div>`;
+
+                t += '</tr></thead><tbody>';
+
+                students.forEach(s => {
+                    t += `<tr><td>${s.id}</td><td>${esc(s.name || '')}</td>`;
+
+                    themes.forEach((th, i) => {
+                        const st = getFinalStatus(currentClassId, i, s.id);
+
+                        t += `
+                            <td class="${st === 1 ? 'mat-passed' : st === 2 ? 'mat-failed' : 'mat-untested'}"
+                                onclick="closeAllModals();selectTheme(${i})"
+                                title="${esc(th.name)}">
+                                ${st === 1 ? '✓' : st === 2 ? '✗' : '○'}
+                            </td>
+                        `;
+                    });
+
+                    t += '</tr>';
+                });
+
+                t += '</tbody></table>';
+
+                document.getElementById('modalContainer').innerHTML = `
+                    <div class="modal-overlay" id="overviewModal" onclick="if(event.target===this)closeModal('overviewModal')">
+                        <div class="modal" style="max-width:760px;">
+                            <button class="close-btn" onclick="closeModal('overviewModal')">✕</button>
+
+                            <div class="export-bar">
+                                <h2 style="margin:0;padding-right:0;">📊 进度总览</h2>
+                                <button class="btn btn-primary btn-sm" onclick="exportOverviewExcel()">📤 导出表格</button>
+                            </div>
+
+                            <p style="font-size:0.78em;color:var(--text-muted);margin-bottom:8px;">
+                                点击单元格可跳转到对应小测。导出表格会保留通过、未过、未测的颜色。
+                            </p>
+
+                            <div style="overflow:auto;max-height:58vh;-webkit-overflow-scrolling:touch;">
+                                ${t}
+                            </div>
+                        </div>
+                    </div>
+                `;
+
+                window.exportOverviewExcel = () => {
+                    exportOverviewAsExcel(className, students, themes);
+                };
             };
 
-            window.selectClass = (id) => { currentClassId=id; currentView='themes'; currentThemeIndex=null; renderSidebar(); renderContent(); };
-            window.selectTheme = (i) => { currentThemeIndex=i; currentView='table'; selectedColumn='main'; editMode=false; renderSidebar(); renderContent(); };
-            function goBackToClasses() { currentView='classes'; currentClassId=null; renderSidebar(); renderContent(); }
-            function goBackToThemes() { currentView='themes'; currentThemeIndex=null; renderSidebar(); renderContent(); }
+            function exportOverviewAsExcel(className, students, themes) {
+                const date = new Date();
+
+                const dateText = [
+                    date.getFullYear(),
+                    String(date.getMonth() + 1).padStart(2, '0'),
+                    String(date.getDate()).padStart(2, '0')
+                ].join('-');
+
+                let html = `
+                    <html>
+                    <head>
+                        <meta charset="UTF-8">
+                        <style>
+                            table {
+                                border-collapse: collapse;
+                                font-family: "Microsoft YaHei", Arial, sans-serif;
+                                font-size: 13px;
+                            }
+                            th, td {
+                                border: 1px solid #999;
+                                padding: 6px 10px;
+                                text-align: center;
+                                mso-number-format:"\\@";
+                            }
+                            th {
+                                background: #e2e8f0;
+                                font-weight: bold;
+                            }
+                            .passed {
+                                background: #d1fae5;
+                                color: #065f46;
+                                font-weight: bold;
+                            }
+                            .failed {
+                                background: #fecaca;
+                                color: #991b1b;
+                                font-weight: bold;
+                            }
+                            .untested {
+                                background: #f8fafc;
+                                color: #64748b;
+                                font-weight: bold;
+                            }
+                        </style>
+                    </head>
+                    <body>
+                        <h3>${esc(className)} - 小测进度总览</h3>
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>学号</th>
+                                    <th>姓名</th>
+                                    ${themes.map(t => `<th>${esc(t.name)}</th>`).join('')}
+                                </tr>
+                            </thead>
+                            <tbody>
+                `;
+
+                students.forEach(s => {
+                    html += `<tr><td>${s.id}</td><td>${esc(s.name || '')}</td>`;
+
+                    themes.forEach((th, i) => {
+                        const st = getFinalStatus(currentClassId, i, s.id);
+                        const text = st === 1 ? '✓' : st === 2 ? '✗' : '○';
+                        const clsName = st === 1 ? 'passed' : st === 2 ? 'failed' : 'untested';
+
+                        html += `<td class="${clsName}">${text}</td>`;
+                    });
+
+                    html += '</tr>';
+                });
+
+                html += `
+                            </tbody>
+                        </table>
+                    </body>
+                    </html>
+                `;
+
+                const blob = new Blob(['\ufeff' + html], {
+                    type: 'application/vnd.ms-excel;charset=utf-8;'
+                });
+
+                const url = URL.createObjectURL(blob);
+                const a = document.createElement('a');
+
+                a.href = url;
+                a.download = `${className}_小测进度总览_${dateText}.xls`;
+
+                document.body.appendChild(a);
+                a.click();
+                document.body.removeChild(a);
+
+                URL.revokeObjectURL(url);
+
+                toast('已导出表格');
+            }
+
+            window.selectClass = (id) => {
+                currentClassId = id;
+                currentView = 'themes';
+                currentThemeIndex = null;
+
+                renderSidebar();
+                renderContent();
+            };
+
+            window.selectTheme = (i) => {
+                currentThemeIndex = i;
+                currentView = 'table';
+                selectedColumn = 'main';
+                editMode = false;
+
+                renderSidebar();
+                renderContent();
+            };
+
+            function goBackToClasses() {
+                currentView = 'classes';
+                currentClassId = null;
+
+                renderSidebar();
+                renderContent();
+            }
+
+            function goBackToThemes() {
+                currentView = 'themes';
+                currentThemeIndex = null;
+                editMode = false;
+
+                renderSidebar();
+                renderContent();
+            }
+
             window.goBackToClasses = goBackToClasses;
             window.goBackToThemes = goBackToThemes;
 
-            load(); if (!appData.classOrder.length) appData.classOrder = Object.keys(appData.classes);
-            renderSidebar(); renderContent();
+            load();
+
+            if (!appData.classOrder.length) {
+                appData.classOrder = Object.keys(appData.classes);
+            }
+
+            renderSidebar();
+            renderContent();
         })();
     </script>
 </body>
